@@ -1,50 +1,51 @@
-# Welcome to your Expo app 👋
+# ZenPulse: AI Meditation App 🧘‍♂️
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Тестовое задание на позицию React Native Developer (Vibe-coding).
+Приложение реализует премиальный интерфейс медитаций с использованием **Glassmorphism**, **3D-элементов** и **AI-генерации**.
 
-## Get started
+## 🛠 Технический стек
+* **Framework:** React Native (Expo SDK 52)
+* **Navigation:** Expo Router (File-based routing)
+* **Styling:** NativeWind (Tailwind CSS) + Inline Styles for complex gradients
+* **Animations:** React Native Reanimated
+* **UI Effects:** `expo-blur`, `expo-linear-gradient`
+* **Fonts:** Outfit (Google Fonts)
 
-1. Install dependencies
+## 📱 Функционал
+1.  **Paywall:** Продающий экран с выбором тарифа. Имитация покупки переключает глобальный стейт доступа.
+2.  **Home Screen:** Список медитаций.
+    * *Locked State:* Если подписки нет, контент "под замком" (Blur + Icon).
+    * *Unlocked:* Доступ к плееру.
+3.  **Player:** Модальное окно с атмосферным фоном.
+4.  **AI Mood Check:** Имитация обращения к LLM для генерации аффирмации на основе настроения.
 
-   ```bash
-   npm install
-   ```
+---
 
-2. Start the app
+## 🤖 Взаимодействие с AI и Prompt Engineering
 
-   ```bash
-   npx expo start
-   ```
+В процессе разработки использовался подход **"Component-First"**:
+1.  Сначала генерировалась дизайн-система (`GlassCard`, `3DButton`) с жесткими визуальными требованиями через JSON-конфиг.
+2.  Затем собиралась логика экранов.
 
-In the output, you'll find options to open the app in a
+### Контрольный вопрос:
+**«С какими специфическими проблемами мобильной верстки ИИ справляется хуже всего и как ты контролировал его работу?»**
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+**Ответ:**
+AI отлично генерирует "веб-подобный" код, но часто спотыкается о нативную специфику мобилок. В этом проекте я столкнулся с тремя главными проблемами, которые пришлось жестко контролировать промптами:
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+1.  **Размеры кликабельных областей ("Fat Fingers"):**
+    * *Проблема:* AI склонен делать кнопки огромными (высота 70px+) из-за лишних паддингов, или наоборот — слишком маленькие зоны нажатия.
+    * *Решение:* Я явно задавал в промпте "Hard constraint: Button Height 50px" и требовал уменьшить `paddingVertical`, чтобы интерфейс выглядел аккуратным, а не "дутым".
 
-## Get a fresh project
+2.  **Z-Index и наложение слоев:**
+    * *Проблема:* При использовании абсолютного позиционирования (для фоновых градиентов и блюра) AI часто перекрывал ими кнопки, делая интерфейс некликабельным.
+    * *Решение:* Пришлось явно указывать `pointerEvents="none"` для декоративных слоев и проверять иерархию `zIndex`.
 
-When you're ready, run:
+3.  **SafeArea и "Челка":**
+    * *Проблема:* AI часто забывает, что у iPhone есть вырез и нижняя полоса, прибивая контент к краям.
+    * *Решение:* Использование `SafeAreaView` и добавление ручных отступов (`paddingBottom`) для нижней навигационной панели, чтобы она "парила" (Floating Dock), а не прилипала к низу.
 
-```bash
-npm run reset-project
-```
+---
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 🎥 Демонстрация
+Видео процесса разработки и финального результата приложено к отклику.
